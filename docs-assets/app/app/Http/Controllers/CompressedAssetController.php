@@ -15,13 +15,13 @@ class CompressedAssetController extends Controller
 
     public function __invoke(Request $request, string $type, string $path): BinaryFileResponse
     {
-        $filePath = storage_path('filament-assets' . DIRECTORY_SEPARATOR . $type . DIRECTORY_SEPARATOR . 'filament' . DIRECTORY_SEPARATOR . $path);
+        $filePath = storage_path('filament-assets'.DIRECTORY_SEPARATOR.$type.DIRECTORY_SEPARATOR.'filament'.DIRECTORY_SEPARATOR.$path);
 
         $realFilePath = realpath($filePath);
 
         abort_if(
             ($realFilePath === false) ||
-                (! str_starts_with($realFilePath, realpath(storage_path('filament-assets')) . DIRECTORY_SEPARATOR)),
+                (! str_starts_with($realFilePath, realpath(storage_path('filament-assets')).DIRECTORY_SEPARATOR)),
             404,
         );
 
@@ -32,7 +32,7 @@ class CompressedAssetController extends Controller
             $isAccepted = collect($acceptedEncodings)
                 ->contains(fn (string $accepted): bool => str_starts_with($accepted, $candidateEncoding));
 
-            if ($isAccepted && file_exists("{$realFilePath}.{$candidateEncoding[0]}" . ($candidateEncoding === 'gzip' ? 'z' : 'r'))) {
+            if ($isAccepted && file_exists("{$realFilePath}.{$candidateEncoding[0]}".($candidateEncoding === 'gzip' ? 'z' : 'r'))) {
                 $encoding = $candidateEncoding;
 
                 break;

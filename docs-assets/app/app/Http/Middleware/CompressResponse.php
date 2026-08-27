@@ -36,7 +36,7 @@ class CompressResponse
         $vary = $response->headers->get('Vary', '');
 
         if (! str_contains(strtolower($vary), 'accept-encoding')) {
-            $response->headers->set('Vary', trim($vary . ($vary ? ', ' : '') . 'Accept-Encoding', ', '));
+            $response->headers->set('Vary', trim($vary.($vary ? ', ' : '').'Accept-Encoding', ', '));
         }
 
         return $response;

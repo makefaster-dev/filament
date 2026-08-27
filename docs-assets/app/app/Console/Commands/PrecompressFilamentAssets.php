@@ -22,7 +22,7 @@ class PrecompressFilamentAssets extends Command
                 continue;
             }
 
-            $targetPath = $targetBasePath . DIRECTORY_SEPARATOR . $publicDirectory;
+            $targetPath = $targetBasePath.DIRECTORY_SEPARATOR.$publicDirectory;
 
             File::ensureDirectoryExists($targetPath);
             File::copyDirectory($sourcePath, $targetPath);
@@ -41,10 +41,10 @@ class PrecompressFilamentAssets extends Command
                 continue;
             }
 
-            file_put_contents($path . '.gz', gzencode(file_get_contents($path), 9));
+            file_put_contents($path.'.gz', gzencode(file_get_contents($path), 9));
 
             $brotliExitCode = null;
-            exec('brotli --force --best --keep ' . escapeshellarg($path) . ' 2>/dev/null', result_code: $brotliExitCode);
+            exec('brotli --force --best --keep '.escapeshellarg($path).' 2>/dev/null', result_code: $brotliExitCode);
 
             if ($brotliExitCode !== 0) {
                 $this->warn("Brotli compression failed for [{$path}], only gzip is available for it.");
