@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CompressedAssetController;
 use App\Livewire\ActionsCrudDemo;
 use App\Livewire\ActionsDemo;
 use App\Livewire\ComponentsDemo;
@@ -88,3 +89,9 @@ Route::get('/widgets', WidgetsDemo::class);
 Route::get('/components/{component}', ComponentsDemo::class);
 
 Route::get('/pagination', PaginationDemo::class);
+
+// Serves the Filament assets that `assets:precompress` moved into storage,
+// negotiating brotli / gzip via `Accept-Encoding`.
+Route::get('/{type}/filament/{path}', CompressedAssetController::class)
+    ->where('type', 'css|js')
+    ->where('path', '.*');
